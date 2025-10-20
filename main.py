@@ -14,7 +14,7 @@ def read_json_file():
         return data
 
 
-def distance_calculation():
+def distance_calculation(addres, apikey):
     stations = read_json_file()
     persons_location = get_coordinates(addres, apikey)
     all_station_info = []
@@ -54,7 +54,7 @@ def get_coordinates(address, apikey):
     return latitude, longitude
 
 
-def create_map(sorted_stations):
+def create_map(sorted_stations, addres, apikey):
     map = folium.Map(location=(get_coordinates(addres, apikey)))
     for sorted_station in sorted_stations:
         folium.Marker(
@@ -74,10 +74,10 @@ def main():
     addres = input("Где вы находитесь? ")
     apikey = os.getenv("APIKEY")
     
-    stations_info = distance_calculation()
+    stations_info = distance_calculation(addres, apikey)
     sorted_stations = sorted(stations_info, key=lambda x: x['distance'])[:15]  
 
-    create_map(sorted_stations)
+    create_map(sorted_stations, addres, apikey)
 
     main = Flask(__name__)
     main.add_url_rule('/', 'map', drow_map)
