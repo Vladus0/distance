@@ -27,7 +27,7 @@ def distance_calculation(addres, apikey):
             'latitude': station['latitude'],
             'longitude': station['longitude'],
             'distance': dist
-                        }
+        }
         all_station_info.append(station_info)
     return all_station_info
 
