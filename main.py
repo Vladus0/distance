@@ -68,7 +68,8 @@ def drow_map():
     with open('map.html') as file:
         return file.read()
 
-if __name__=='__main__':
+
+def main():
     load_dotenv()
     addres = input("Где вы находитесь? ")
     apikey = os.getenv("APIKEY")
@@ -81,3 +82,7 @@ if __name__=='__main__':
     main = Flask(__name__)
     main.add_url_rule('/', 'map', drow_map)
     main.run('0.0.0.0')
+
+
+if __name__=='__main__':
+    main()
